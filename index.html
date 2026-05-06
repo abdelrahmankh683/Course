@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>م/ منه البابلي — كورس البرمجة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0B1E3D;
+    --navy-mid: #112B4A;
+    --navy-light: #1A3A5C;
+    --green: #1A8C5B;
+    --green-light: #7EC8A4;
+    --green-pale: #C5EDD9;
+    --gold: #D4A017;
+    --gold-light: #F5D77A;
+    --sky: #A0BDD4;
+    --white: #ffffff;
+    --text-muted: #7EC8A4;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11,30,61,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid rgba(26,140,91,0.3);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 10px; }
+  .nav-logo {
+    width: 38px; height: 38px;
+    background: var(--navy-mid);
+    border: 1.5px solid var(--green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: var(--green);
+  }
+  .nav-name { font-size: 16px; font-weight: 800; }
+  .nav-sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    color: var(--sky);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 9px 22px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { opacity: 0.88; }
+
+  /* HERO */
+  .hero {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(26,140,91,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(26,140,91,0.15);
+    border: 0.5px solid var(--green);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green-light);
+    margin-bottom: 28px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .hero-badge .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 18px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 .accent { color: var(--green); }
+  .hero p {
+    font-size: 18px;
+    color: var(--sky);
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    padding: 14px 32px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 10px;
+    padding: 14px 32px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.6); transform: translateY(-1px); }
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 60px;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 32px; font-weight: 900; color: var(--green); }
+  .stat-label { font-size: 12px; color: var(--sky); margin-top: 2px; }
+
+  /* SECTION */
+  section { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 900;
+    margin-bottom: 14px;
+  }
+  .section-sub {
+    font-size: 16px;
+    color: var(--sky);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  /* STAGES */
+  .stages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .stage-card {
+    background: var(--navy-mid);
+    border: 0.5px solid rgba(26,140,91,0.35);
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .stage-card:hover {
+    border-color: var(--green);
+    transform: translateY(-3px);
+  }
+  .stage-card.gold-card {
+    border-color: rgba(212,160,23,0.5);
+    background: #1A2210;
+  }
+  .stage-card.gold-card:hover { border-color: var(--gold); }
+  .stage-num {
+    width: 44px; height: 44px; flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 900;
+  }
+  .stage-card.gold-card .stage-num { background: var(--gold); color: #2a1600; }
+  .stage-info h3 { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+  .stage-info p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .stage-card.gold-card .stage-info h3 { color: var(--gold-light); }
+  .stage-card.gold-card .stage-info p { color: var(--gold); }
+  .stage-full { grid-column: 1 / -1; }
+
+  /* FEATURES */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 10px;
+  }
+  .feat-card {
+    background: var(--navy-mid);
+    border: 0.5px solid rgba(26,140,91,0.25);
+    border-radius: 14px;
+    padding: 28px 24px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .feat-card:hover { border-color: var(--green); }
+  .feat-icon {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    background: rgba(26,140,91,0.12);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 26px;
+    color: var(--green);
+  }
+  .feat-card h4 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+  .feat-card p { font-size: 13px; color: var(--sky); line-height: 1.6; }
+
+  /* DIVIDER */
+  .divider {
+    height: 0.5px;
+    background: linear-gradient(90deg, transparent, rgba(26,140,91,0.4), transparent);
+    margin: 0 40px;
+  }
+
+  /* CTA SECTION */
+  .cta-section {
+    padding: 80px 40px;
+    text-align: center;
+  }
+  .cta-box {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--navy-mid);
+    border: 1px solid var(--green);
+    border-radius: 20px;
+    padding: 52px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(26,140,91,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-box h2 { font-size: 30px; font-weight: 900; margin-bottom: 10px; }
+  .cta-box p { font-size: 15px; color: var(--sky); margin-bottom: 32px; }
+  .phone-big {
+    background: var(--navy);
+    border: 0.5px solid rgba(26,140,91,0.4);
+    border-radius: 12px;
+    padding: 18px 32px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 28px;
+  }
+  .phone-big span { font-size: 13px; color: var(--text-muted); }
+  .phone-big strong { font-size: 28px; font-weight: 900; letter-spacing: 2px; direction: ltr; }
+  .cta-chips {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(26,140,91,0.12);
+    border: 0.5px solid rgba(26,140,91,0.35);
+    border-radius: 20px;
+    padding: 7px 16px;
+    font-size: 13px;
+    color: var(--green-light);
+  }
+
+  /* FOOTER */
+  footer {
+    background: #060f1e;
+    padding: 32px 40px;
+    text-align: center;
+    border-top: 0.5px solid rgba(26,140,91,0.2);
+  }
+  footer p { font-size: 13px; color: var(--sky); }
+  footer strong { color: var(--green); }
+
+  @media (max-width: 768px) {
+    nav { padding: 12px 20px; }
+    .nav-links { display: none; }
+    section { padding: 60px 20px; }
+    .hero { padding: 60px 20px 60px; }
+    .hero-stats { gap: 28px; }
+    .cta-box { padding: 36px 24px; }
+    .phone-big strong { font-size: 22px; }
+    footer { padding: 24px 20px; }
+    .divider { margin: 0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo"><i class="ti ti-code" aria-hidden="true"></i></div>
+    <div>
+      <div class="nav-name">م/ منه البابلي</div>
+      <div class="nav-sub">تعليم البرمجة</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#stages">المراحل</a>
+    <a href="#features">المميزات</a>
+    <a href="#contact">التسجيل</a>
+  </div>
+  <a href="#contact" class="nav-cta">سجّل الآن</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">
+    <div class="dot"></div>
+    التسجيل مفتوح — أون لاين وأوف لاين
+  </div>
+  <h1>تعلّم البرمجة<br><span class="accent">خطوة بخطوة</span><br>من الصفر للبكالوريا</h1>
+  <p>كورس متكامل بـ 5 مراحل دراسية واضحة ومرتبة — من الإعدادي لأول ثانوي وحتى شهادة البكالوريا</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary">
+      <i class="ti ti-rocket" aria-hidden="true"></i>
+      ابدأ رحلتك الآن
+    </a>
+    <a href="#stages" class="btn-outline">
+      <i class="ti ti-list" aria-hidden="true"></i>
+      اعرف المراحل
+    </a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">٥</div>
+      <div class="stat-label">مراحل دراسية</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">٢</div>
+      <div class="stat-label">طريقة تعلم</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">١</div>
+      <div class="stat-label">شهادة بكالوريا</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- STAGES -->
+<section id="stages">
+  <div class="section-label">المسار الدراسي</div>
+  <h2 class="section-title">٥ مراحل — من البداية للبكالوريا</h2>
+  <p class="section-sub">كل مرحلة مبنية على اللي قبلها، بمنهج واضح ومرتب يضمن أن تتقدم بثقة</p>
+  <div class="stages-grid">
+    <div class="stage-card">
+      <div class="stage-num">١</div>
+      <div class="stage-info">
+        <h3>إعدادي أول</h3>
+        <p>أساسيات البرمجة — أول خطواتك في عالم الكود</p>
+      </div>
+    </div>
+    <div class="stage-card">
+      <div class="stage-num">٢</div>
+      <div class="stage-info">
+        <h3>إعدادي ثاني</h3>
+        <p>تطوير المهارات — ترسيخ المفاهيم وحل المسائل</p>
+      </div>
+    </div>
+    <div class="stage-card">
+      <div class="stage-num">٣</div>
+      <div class="stage-info">
+        <h3>إعدادي ثالث</h3>
+        <p>مشاريع تطبيقية — تطبيق فعلي على ما تعلمته</p>
+      </div>
+    </div>
+    <div class="stage-card">
+      <div class="stage-num">٤</div>
+      <div class="stage-info">
+        <h3>أول ثانوي</h3>
+        <p>برمجة متقدمة — تجهيز للمستوى الأعلى</p>
+      </div>
+    </div>
+    <div class="stage-card gold-card stage-full">
+      <div class="stage-num">٥</div>
+      <div class="stage-info">
+        <h3>ثاني ثانوي — البكالوريا ✦</h3>
+        <p>المرحلة النهائية — استعداد كامل لشهادة بكالوريا في البرمجة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-label">ليه تختار الكورس ده</div>
+  <h2 class="section-title">كل اللي تحتاجه في مكان واحد</h2>
+  <p class="section-sub">منهج متكامل، طرق تعلم مرنة، وشهادة معتمدة تفتح لك أبواب المستقبل</p>
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-icon"><i class="ti ti-device-laptop" aria-hidden="true"></i></div>
+      <h4>أون لاين وأوف لاين</h4>
+      <p>اتعلم من أي مكان أو احضر الحصص بشكل مباشر — الاختيار ليك</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon"><i class="ti ti-certificate" aria-hidden="true"></i></div>
+      <h4>شهادة بكالوريا</h4>
+      <p>إنهاء الكورس بشهادة بكالوريا في البرمجة تُفيدك في مستقبلك</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon"><i class="ti ti-users" aria-hidden="true"></i></div>
+      <h4>لكل المراحل</h4>
+      <p>من إعدادي أول لثاني ثانوي — منهج مصمم يناسب كل مرحلة عمرية</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon"><i class="ti ti-chart-line" aria-hidden="true"></i></div>
+      <h4>تقدم تدريجي</h4>
+      <p>كل مرحلة تبني على اللي قبلها — مش هتحس بالمادة صعبة أبدًا</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon"><i class="ti ti-code" aria-hidden="true"></i></div>
+      <h4>مشاريع تطبيقية</h4>
+      <p>مش بس نظري — هتطبق كل اللي اتعلمته في مشاريع حقيقية</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon"><i class="ti ti-headset" aria-hidden="true"></i></div>
+      <h4>دعم مستمر</h4>
+      <p>مش لوحدك — فيه متابعة ودعم طول رحلتك في التعلم</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<div class="cta-section" id="contact">
+  <div class="cta-box">
+    <h2>ابدأ رحلتك في البرمجة</h2>
+    <p>تواصل معنا الآن للتسجيل أو أي استفسار — هنرد عليك في أسرع وقت</p>
+    <div class="phone-big">
+      <span>اتصل أو واتساب</span>
+      <strong>01273728853</strong>
+    </div>
+    <div class="cta-chips">
+      <div class="chip"><i class="ti ti-check" aria-hidden="true"></i> أون لاين</div>
+      <div class="chip"><i class="ti ti-check" aria-hidden="true"></i> أوف لاين</div>
+      <div class="chip"><i class="ti ti-check" aria-hidden="true"></i> ٥ مراحل</div>
+      <div class="chip"><i class="ti ti-check" aria-hidden="true"></i> شهادة بكالوريا</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>جميع الحقوق محفوظة © 2025 — <strong>م/ منه البابلي لتعليم البرمجة</strong></p>
+</footer>
+
+</body>
+</html>
